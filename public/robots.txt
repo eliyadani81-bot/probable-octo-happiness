@@ -1,4 +1,3 @@
 User-agent: *
-Disallow: /thanks.html
-Disallow: /api/
+Allow: /
 Sitemap: https://freelancer-finance-os-taupe.vercel.app/sitemap.xml
