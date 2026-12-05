@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelancer Finance OS: the money dashboard for freelancers (Excel & Google Sheets)</title>
+<meta name="description" content="Track income, expenses, invoices and taxes, and find your ideal rate. One spreadsheet for Excel & Google Sheets + The Freelancer Money Playbook. $19, instant download.">
+<meta property="og:title" content="Freelancer Finance OS"><meta property="og:description" content="Know exactly what you earn, what you owe and what to charge. Excel & Google Sheets template + playbook."><meta property="og:image" content="/img/dashboard.png">
+<style>
+:root{--ink:#0f172a;--navy:#1e293b;--em:#10b981;--emd:#047857;--soft:#ecfdf5;--mut:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.6}
+a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}.logo{font-weight:800;font-size:18px}.logo span{color:var(--em)}
+.btn{display:inline-block;background:var(--em);color:#fff;text-decoration:none;font-weight:700;padding:15px 28px;border-radius:10px;font-size:17px;box-shadow:0 8px 24px -8px rgba(16,185,129,.7);transition:.15s}.btn:hover{background:var(--emd);transform:translateY(-1px)}
+.btn.sm{padding:9px 18px;font-size:14px;box-shadow:none}
+.hero{background:radial-gradient(1200px 500px at 50% -10%,#d1fae5,transparent),#fff;padding-bottom:40px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;margin:34px auto 18px;max-width:880px;text-align:center;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:var(--em)}.hero p.lead{font-size:20px;color:#334155;text-align:center;max-width:680px;margin:0 auto 28px}
+.cta{text-align:center}.cta small{display:block;color:var(--mut);margin-top:10px;font-size:14px}
+.shot{margin:44px auto 0;max-width:1040px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(15,23,42,.35);border:1px solid var(--line)}.shot img{width:100%;display:block}
+section{padding:72px 0}h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.8px;line-height:1.15;margin:0 0 14px;text-align:center}.sub{text-align:center;color:var(--mut);font-size:18px;max-width:680px;margin:0 auto 40px}
+.pain{background:var(--navy);color:#e2e8f0}.pain h2{color:#fff}.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pains div{background:#273449;border-radius:12px;padding:20px}.pains b{color:#fff;display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}.f{border:1px solid var(--line);border-radius:14px;padding:22px}.f .n{display:inline-block;background:var(--soft);color:var(--emd);font-weight:800;border-radius:8px;padding:3px 10px;font-size:13px;margin-bottom:8px}.f h3{margin:0 0 6px;font-size:18px}.f p{margin:0;color:#475569}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.split img{width:100%;border-radius:10px;box-shadow:0 20px 50px -20px rgba(15,23,42,.4);border:1px solid var(--line)}
+.split h2,.split .sub{text-align:left;margin-left:0}.ticks{list-style:none;padding:0}.ticks li{padding-left:30px;position:relative;margin:10px 0}.ticks li:before{content:"✓";position:absolute;left:0;color:#fff;background:var(--em);border-radius:50%;width:20px;height:20px;font-size:12px;display:flex;align-items:center;justify-content:center;top:3px}
+.calc{background:var(--soft)}.calcbox{background:#fff;border-radius:16px;padding:28px;max-width:760px;margin:0 auto;box-shadow:0 10px 40px -15px rgba(4,120,87,.35);display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.calcbox label{font-size:14px;font-weight:600;display:block;margin-bottom:4px}.calcbox input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fffbeb}
+.res{grid-column:1/-1;background:var(--navy);color:#fff;border-radius:12px;padding:20px;text-align:center}.res .big{font-size:44px;font-weight:800;color:#6ee7b7;line-height:1.1}.res small{color:#cbd5e1}
+.price{max-width:460px;margin:0 auto;border:2px solid var(--em);border-radius:20px;padding:34px;text-align:center;box-shadow:0 30px 70px -30px rgba(16,185,129,.6)}
+.price .amt{font-size:64px;font-weight:800;letter-spacing:-2px}.price .amt span{font-size:20px;color:var(--mut);font-weight:600}.price ul{text-align:left}
+.faq{max-width:780px;margin:0 auto}details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:700;cursor:pointer;font-size:17px}details p{color:#475569;margin:10px 0 0}
+footer{background:var(--navy);color:#94a3b8;padding:30px 0;font-size:14px;text-align:center}
+@media(max-width:800px){.split,.calcbox{grid-template-columns:1fr}}
+</style></head><body>
+<div class="hero"><div class="w">
+<nav><div class="logo">Freelancer Finance <span>OS</span></div><a class="btn sm" href="#buy">Get it · $19</a></nav>
+<h1>Know what you earn, what you owe and <em>what to charge.</em></h1>
+<p class="lead">One beautiful spreadsheet that turns your messy freelance money into a clear dashboard. Income, expenses, invoices, tax reserve and your ideal rate, all in one place.</p>
+<div class="cta"><a class="btn" href="#buy">Get instant access · $19</a><small>Excel · Google Sheets · LibreOffice &nbsp;·&nbsp; One-time payment &nbsp;·&nbsp; Instant download</small></div>
+<div class="shot"><img src="/img/dashboard.png" alt="Freelancer Finance OS dashboard"></div>
+</div></div>
+
+<section class="pain"><div class="w"><h2>Freelancing is great. The money side is chaos.</h2><p class="sub" style="color:#94a3b8">If any of these sound familiar, this was built for you.</p>
+<div class="pains"><div><b>“Did they ever pay that invoice?”</b>Payments slip through the cracks and late clients get away with it.</div><div><b>Tax season panic</b>A big bill arrives and the money is already spent.</div><div><b>Guessing your rate</b>You copy what others charge and end up working for half your goal.</div><div><b>No idea if you're actually profitable</b>Income comes in lumps; costs leak out quietly.</div></div></div></section>
+
+<section><div class="w"><h2>Everything you need. Nothing you don't.</h2><p class="sub">8 connected tabs that update automatically. Set it up in an hour, then spend 20 minutes a week.</p>
+<div class="grid">
+<div class="f"><span class="n">Dashboard</span><h3>Your business at a glance</h3><p>Income, expenses, profit, margin, tax reserve, best month and charts. Updates by itself.</p></div>
+<div class="f"><span class="n">Income</span><h3>Invoice tracker</h3><p>Due dates calculated from your payment terms. Overdue invoices turn red and count the days.</p></div>
+<div class="f"><span class="n">Expenses</span><h3>Expense log</h3><p>Dropdown categories, deductible flag and a breakdown of where your money goes.</p></div>
+<div class="f"><span class="n">Rate Calculator</span><h3>Your real minimum rate</h3><p>Work backwards from the take-home you want to the hourly and day rate you must charge.</p></div>
+<div class="f"><span class="n">Tax Reserve</span><h3>No more tax surprises</h3><p>See exactly how much to put aside each quarter, and whether you're behind.</p></div>
+<div class="f"><span class="n">Clients</span><h3>Client insights</h3><p>Who pays the most, who owes you, and a red flag when one client is over 40% of your income.</p></div>
+<div class="f"><span class="n">Goals</span><h3>Monthly goal tracker</h3><p>Set a monthly income goal and watch the progress bars fill up.</p></div>
+<div class="f"><span class="n">Any currency</span><h3>Works worldwide</h3><p>USD, EUR, GBP, anything. Set your currency, year and tax % once in Settings.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w split"><div><img src="/img/cover-1.png" alt="The Freelancer Money Playbook cover" style="max-width:340px;margin:0 auto;display:block"></div>
+<div><h2>Bonus: The Freelancer Money Playbook</h2><p class="sub">A practical 7-page PDF guide that turns the spreadsheet into a system.</p>
+<ul class="ticks"><li>The 1-hour setup and the 20-minute Friday money date</li><li>How to price for the life you want (with a worked example)</li><li>Copy-paste email scripts: raising rates, plus 3 late-payment templates</li><li>The tax reserve habit and the expenses freelancers often forget to log</li><li>How to pay yourself a steady salary from irregular income</li><li>A 10-minute monthly review checklist</li></ul></div></div></section>
+
+<section class="calc"><div class="w"><h2>Try the Rate Calculator</h2><p class="sub">A free taste of what's inside. What do you really need to charge?</p>
+<div class="calcbox">
+<div><label>Take-home you want per year</label><input id="t" type="number" value="60000"></div>
+<div><label>Business expenses per year</label><input id="e" type="number" value="18000"></div>
+<div><label>Tax rate (%)</label><input id="x" type="number" value="28"></div>
+<div><label>Weeks off per year</label><input id="o" type="number" value="8"></div>
+<div><label>Hours worked per week</label><input id="h" type="number" value="40"></div>
+<div><label>Billable share of time (%)</label><input id="b" type="number" value="60"></div>
+<div class="res"><small>Your minimum hourly rate (incl. 15% safety buffer)</small><div class="big" id="r">-</div><small id="d"></small></div>
+</div><p class="sub" style="margin-top:22px;font-size:15px">The full template adds a what-if table, links it to your real numbers and tracks whether you're hitting it.</p></div></section>
+
+<section id="buy"><div class="w"><h2>Get Freelancer Finance OS</h2><p class="sub">One payment. Yours forever. Use it every year.</p>
+<div class="price"><div class="amt">$19 <span>one-time</span></div>
+<ul class="ticks"><li>Freelancer Finance OS spreadsheet (.xlsx)</li><li>Works in Excel, Google Sheets and LibreOffice</li><li>The Freelancer Money Playbook (PDF)</li><li>Example data included so you can see it working</li><li>Instant download after checkout</li></ul>
+<a class="btn" style="width:100%" href="__STRIPE_LINK__">Buy now · $19</a><small style="display:block;margin-top:10px;color:var(--mut)">Secure checkout by Stripe. Cards, Apple Pay and Google Pay.</small></div></div></section>
+
+<section style="padding-top:0"><div class="w faq"><h2>Questions</h2>
+<details><summary>Do I need Excel?</summary><p>No. It works in Microsoft Excel, free Google Sheets and free LibreOffice. Upload the file to Google Drive and open it with Google Sheets.</p></details>
+<details><summary>Does it work in my country and currency?</summary><p>Yes. Nothing is tied to one country. You set your currency, financial year and tax set-aside percentage in Settings.</p></details>
+<details><summary>Is this tax or accounting advice?</summary><p>No. It's a planning and tracking tool. Tax figures are estimates based on the rate you enter. Confirm your obligations with a local accountant.</p></details>
+<details><summary>I'm not good with spreadsheets. Will I manage?</summary><p>Yes. Yellow cells are where you type, green cells calculate themselves. The Start Here tab and the Playbook walk you through setup in about an hour.</p></details>
+<details><summary>How do I get the files?</summary><p>Right after payment you're taken to a download page with both files.</p></details>
+<details><summary>Can I use it for more than one year?</summary><p>Yes. Make a copy each year and change the year in Settings.</p></details>
+</div></section>
+<footer>© 2026 Freelancer Finance OS · For personal and single-business use.</footer>
+<script>
+const ids=['t','e','x','o','h','b'];function calc(){const v=Object.fromEntries(ids.map(i=>[i,parseFloat(document.getElementById(i).value)||0]));
+const rev=(v.t+v.e)/(1-v.x/100)*1.15, hrs=(52-v.o)*v.h*(v.b/100), r=hrs>0?rev/hrs:0;
+document.getElementById('r').textContent=r>0?Math.round(r).toLocaleString()+' / hour':'-';
+document.getElementById('d').textContent=r>0?'Day rate ≈ '+Math.round(r*8).toLocaleString()+' · Revenue needed ≈ '+Math.round(rev).toLocaleString()+' / year':'';}
+ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
+</script></body></html>

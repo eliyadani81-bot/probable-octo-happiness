@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /thanks.html
+Disallow: /api/
