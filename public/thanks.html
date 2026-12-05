@@ -4,4 +4,4 @@
 <a class="b" id="x" href="#"><span aria-hidden="true">⬇ </span>Freelancer Finance OS (.xlsx)</a>
 <a class="b s" id="p" href="#"><span aria-hidden="true">⬇ </span>The Freelancer Money Playbook (PDF)</a>
 <p style="font-size:14px">Start with the <b>Start Here</b> tab. Using Google Sheets? Upload the .xlsx to Google Drive, then Open with Google Sheets.</p></main>
-<script>const t=new URLSearchParams(location.search).get('t')||'';document.getElementById('x').href='/api/download?f=xlsx&t='+encodeURIComponent(t);document.getElementById('p').href='/api/download?f=pdf&t='+encodeURIComponent(t);</script></body></html>
+<script>const q=new URLSearchParams(location.search),a='&t='+encodeURIComponent(q.get('t')||'')+'&session_id='+encodeURIComponent(q.get('session_id')||'');document.getElementById('x').href='/api/download?f=xlsx'+a;document.getElementById('p').href='/api/download?f=pdf'+a;</script></body></html>

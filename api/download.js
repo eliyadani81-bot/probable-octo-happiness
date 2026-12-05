@@ -7,12 +7,37 @@ const FILES = {
   pdf: { enc: 'pdf.enc', name: 'Freelancer-Money-Playbook.pdf', type: 'application/pdf' },
 };
 
-module.exports = (req, res) => {
-  const { t, f } = req.query || {};
+const MAX_AGE_DAYS = 30;
+
+// When STRIPE_SECRET_KEY is set, every download must carry a paid Stripe Checkout
+// session id, so a shared link stops working after MAX_AGE_DAYS and can be traced.
+// Without it, the old shared token is accepted (fallback until the key is set).
+async function paidSession(id) {
+  if (typeof id !== 'string' || !/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(id)) return false;
+  const r = await fetch('https://api.stripe.com/v1/checkout/sessions/' + id, {
+    headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY },
+  });
+  if (!r.ok) return false;
+  const s = await r.json();
+  if (s.status !== 'complete' || s.payment_status !== 'paid') return false;
+  const link = process.env.STRIPE_PAYMENT_LINK_ID;
+  if (link && s.payment_link !== link) return false;
+  return Date.now() / 1000 - s.created < MAX_AGE_DAYS * 86400;
+}
+
+function tokenOk(t) {
   const token = process.env.DL_TOKEN || '';
-  const ok = typeof t === 'string' && t.length === token.length && token.length > 0 &&
+  return typeof t === 'string' && t.length === token.length && token.length > 0 &&
     crypto.timingSafeEqual(Buffer.from(t), Buffer.from(token));
-  if (!ok) { res.statusCode = 403; return res.end('This download link is not valid.'); }
+}
+
+module.exports = async (req, res) => {
+  const { t, f, session_id } = req.query || {};
+  let ok = false;
+  try {
+    ok = process.env.STRIPE_SECRET_KEY ? await paidSession(session_id) : tokenOk(t);
+  } catch (e) { ok = false; }
+  if (!ok) { res.statusCode = 403; return res.end('This download link is not valid or has expired. Email us with your receipt and we will send your files.'); }
   const file = FILES[f];
   if (!file) { res.statusCode = 404; return res.end('Not found'); }
   const buf = fs.readFileSync(path.join(process.cwd(), 'private', file.enc));
