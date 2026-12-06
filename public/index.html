@@ -84,6 +84,12 @@ figcaption{padding:14px 18px;color:var(--mut);font-size:.95rem;border-top:1px so
 .price .ticks{text-align:left;margin:22px 0}
 .price .btn{width:100%}
 .deliver{text-align:left;margin-top:22px;padding:16px 18px;background:var(--soft);border-radius:12px;font-size:.95rem}.deliver h3{margin:0 0 6px;font-size:1rem}.deliver ol{margin:0 0 8px;padding-left:20px}.deliver p{margin:0;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}
+.mbox{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);position:relative}
+.mbox h2{font-size:1.5rem;text-align:left;margin:0 0 6px}.mbox p{margin:0 0 14px;color:var(--mut)}.mbox .btn{width:100%}
+.mclose{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--mut);min-width:44px;min-height:44px}
+.order{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-weight:600}
+.done{display:none}.modal.paid .step1{display:none}.modal.paid .done{display:block}
 .price .note{display:block;margin-top:12px;color:var(--mut);font-size:.9rem}
 .faq{max-width:780px;margin:0 auto}
 details{border-bottom:1px solid var(--line)}
@@ -243,6 +249,24 @@ footer{background:var(--navy);color:#cbd5e1;padding:30px 0;font-size:.95rem;text
 <details><summary>Can I use it for more than one year?</summary><p>Yes. Make a copy each year and change the year in Settings.</p></details>
 </div></section>
 </main>
+<div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="co-h" hidden>
+  <div class="mbox">
+    <button class="mclose" type="button" aria-label="Close checkout" data-close>&times;</button>
+    <div class="step1">
+      <h2 id="co-h">Checkout</h2>
+      <div class="order"><span>Freelancer Finance OS + Playbook</span><span>$15</span></div>
+      <p>A secure PayPal window opens on top of this page. Pay with your PayPal account or any card. You stay on this site.</p>
+      <p><strong>Tip:</strong> if you want the files at a different email than your PayPal one, write it in the PayPal note.</p>
+      <button class="btn" type="button" id="pay-now">Pay $15 with PayPal</button>
+    </div>
+    <div class="done" role="status">
+      <h2>Thank you!</h2>
+      <p>Once your PayPal payment goes through, both files are emailed to you automatically, usually within a few hours and always within 24 hours.</p>
+      <p>No email after 24 hours? Check spam, then reply to your PayPal receipt.</p>
+      <button class="btn" type="button" data-close>Back to the page</button>
+    </div>
+  </div>
+</div>
 <footer><div class="w">© 2026 Freelancer Finance OS · For personal and single-business use · <a href="/terms.html">Terms &amp; refunds</a> · <a href="/privacy.html">Privacy</a> · <a href="#main">Back to top</a></div></footer>
 <script>
 (function(){
@@ -257,6 +281,23 @@ footer{background:var(--navy);color:#cbd5e1;padding:30px 0;font-size:.95rem;text
   }
   ids.forEach(function(i){document.getElementById(i).addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(calc,250)})});
   calc();
+})();
+</script>
+<script>
+(function(){
+  var PAY='https://paypal.me/ProofNest/15USD', m=document.getElementById('checkout'), last;
+  function open(e){e.preventDefault();last=document.activeElement;m.hidden=false;m.classList.add('open');m.classList.remove('paid');document.getElementById('pay-now').focus();}
+  function close(){m.classList.remove('open');m.hidden=true;if(last)last.focus();}
+  document.querySelectorAll('#buy-link').forEach(function(a){a.addEventListener('click',open)});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.hasAttribute('data-close'))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close();});
+  document.getElementById('pay-now').addEventListener('click',function(){
+    var w=520,h=700,l=Math.max(0,(screen.width-w)/2),t=Math.max(0,(screen.height-h)/2);
+    var win=window.open(PAY,'paypal','width='+w+',height='+h+',left='+l+',top='+t);
+    if(!win){location.href=PAY;return;}
+    m.classList.add('paid');
+    var timer=setInterval(function(){if(win.closed){clearInterval(timer);m.querySelector('.done .btn').focus();}},800);
+  });
 })();
 </script>
 </body>
